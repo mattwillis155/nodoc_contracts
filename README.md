@@ -21,9 +21,8 @@ This build is therefore meant to reduce turnaround time and human error by direc
 ## Run on Windows
 
 1. Install Python 3.12 from python.org.
-2. Unzip this folder.
-3. Double-click `run.bat`. The first run needs internet access to install packages.
-4. The app opens in your browser (usually http://localhost:8501). Close the black window to stop it.
+2. Run `run.bat`. The first run needs internet access to install packages.
+3. The app opens in your browser (usually http://localhost:8501). Close the black window to stop it.
 
 ## Batch rules
 
