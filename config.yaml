@@ -1,0 +1,47 @@
+# Field definitions drive the form, validation and Excel columns.
+# Types: text, date, money, percent, yesno
+# when: <yesno field>  = only asked (and required) when that switch is on
+common: &common
+  - {name: employee_name,     label: Employee name,              type: text,  section: Parties,  sample: Sam Example}
+  - {name: employer_name,     label: Employer name,              type: text,  section: Parties,  sample: Demo Development Group}
+  - {name: signatory_name,    label: Employer signatory,         type: text,  section: Parties,  sample: Alex Placeholder}
+  - {name: project_name,      label: Project name,               type: text,  section: Role,     sample: Sample Enterprise Project}
+  - {name: position_title,    label: Position title,             type: text,  section: Role,     sample: Program Officer}
+  - {name: duty_station,      label: Duty station (city),        type: text,  section: Role,     sample: Vientiane}
+  - {name: supervisor_name,   label: Supervisor name,            type: text,  section: Role,     sample: Jordan Sample}
+  - {name: supervisor_title,  label: Supervisor title,           type: text,  section: Role,     sample: Chief of Party}
+  - {name: contract_date,     label: Contract-entered date,      type: date,  section: Dates,    sample: 2027-01-11}
+  - {name: start_date,        label: Start date,                 type: date,  section: Dates,    sample: 2027-02-01}
+  - {name: end_date,          label: End date,                   type: date,  section: Dates,    sample: 2028-01-31}
+  - {name: currency,          label: Currency code,              type: text,  section: Pay,      sample: USD}
+  - {name: daily_rate,        label: Daily rate,                 type: money, section: Pay,      sample: 100}
+  - {name: overtime_exempt,   label: Exempt from overtime,       type: yesno, section: Pay,      sample: false}
+  - {name: emergency_name,    label: Emergency contact name,     type: text,  section: Other,    sample: Casey Demo}
+  - {name: emergency_phone,   label: Emergency contact phone,    type: text,  section: Other,    sample: "+000 00 000 000"}
+  - {name: governing_country, label: Governing country,          type: text,  section: Other,    sample: Lao PDR}
+
+contract_types:
+  local:
+    label: Local hire
+    sheet: Local hire
+    template: lao_local.docx
+    fields: *common
+    extra:
+      - {name: comms_enabled,     label: Communications allowance,  type: yesno, section: Allowances, sample: true}
+      - {name: comms_amount,      label: Communications per month,  type: money, section: Allowances, sample: 30,  when: comms_enabled}
+      - {name: transport_enabled, label: Transportation allowance,  type: yesno, section: Allowances, sample: true}
+      - {name: transport_amount,  label: Transportation per month,  type: money, section: Allowances, sample: 50,  when: transport_enabled}
+      - {name: health_enabled,    label: Healthcare allowance,      type: yesno, section: Allowances, sample: false}
+      - {name: health_amount,     label: Healthcare per month,      type: money, section: Allowances, sample: 40,  when: health_enabled}
+  expat:
+    label: Expat (US national)
+    sheet: Expat
+    template: lao_expat.docx
+    fields: *common
+    extra:
+      - {name: lqa_enabled,       label: Living Quarters Allowance, type: yesno,   section: Allowances, sample: true}
+      - {name: lqa_amount,        label: LQA per month,             type: money,   section: Allowances, sample: 1200, when: lqa_enabled}
+      - {name: post_diff_enabled, label: Post differential,         type: yesno,   section: Allowances, sample: true}
+      - {name: post_diff_pct,     label: Post differential (%),     type: percent, section: Allowances, sample: 10,   when: post_diff_enabled}
+      - {name: hardship_enabled,  label: Hardship allowance,        type: yesno,   section: Allowances, sample: false}
+      - {name: hardship_pct,      label: Hardship allowance (%),    type: percent, section: Allowances, sample: 5,    when: hardship_enabled}
