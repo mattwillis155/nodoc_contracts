@@ -22,8 +22,8 @@ common: &common
 
 contract_types:
   local:
-    label: Local hire
-    sheet: Local hire
+    label: Lao PDR local hire
+    sheet: Lao PDR local hire
     template: lao_local.docx
     fields: *common
     extra:
@@ -34,8 +34,8 @@ contract_types:
       - {name: health_enabled,    label: Healthcare allowance,      type: yesno, section: Allowances, sample: false}
       - {name: health_amount,     label: Healthcare per month,      type: money, section: Allowances, sample: 40,  when: health_enabled}
   expat:
-    label: Expat (US national)
-    sheet: Expat
+    label: Lao PDR Expat (US national)
+    sheet: Lao PDR Expat
     template: lao_expat.docx
     fields: *common
     extra:
