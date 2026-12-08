@@ -18,7 +18,7 @@ common: &common
   - {name: overtime_exempt,   label: Exempt from overtime,       type: yesno, section: Pay,      sample: false}
   - {name: emergency_name,    label: Emergency contact name,     type: text,  section: Other,    sample: Casey Demo}
   - {name: emergency_phone,   label: Emergency contact phone,    type: text,  section: Other,    sample: "+000 00 000 000"}
-  - {name: governing_country, label: Governing country,          type: text,  section: Other,    sample: Lao PDR}
+  - {name: governing_country, label: Governing law country,          type: text,  section: Other,    sample: Lao PDR}
 
 contract_types:
   local:
